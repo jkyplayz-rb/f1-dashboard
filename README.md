@@ -41,6 +41,12 @@ f1-dashboard/
 | `GET /api/standings/<year>` | Driver and constructor standings after the latest completed race |
 | `GET /api/live-status` | Whether an F1 session is currently live |
 
+Notes:
+
+- Valid years are 2023 to the current year. Outside that range, the schedule, race and standings endpoints return a 400 with a JSON `error` message. `/api/schedule` also returns a 400 if `year` is not a number.
+- Cancelled races are excluded from the schedule and from round numbers, so round 1 is the first race that actually took place.
+- `/api/standings/<year>` returns a 503 when OpenF1 is unavailable (for example during a live race weekend) and a 404 when no race has been completed yet or no standings data exists.
+
 Live API: https://f1-dashboard-tawny.vercel.app
 
 ## How to run locally
